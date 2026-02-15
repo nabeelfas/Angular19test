@@ -1,0 +1,25 @@
+<div class="container">
+    <a href="#" routerLink="/post/create/" class="btn btn-primary">create a new post</a>
+    <table class="table table-stripped">
+        <thead>
+            <tr>
+                <th>CustomerCode</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let posts of post">
+                <td>{{posts.customerCode}}</td>
+                <td>{{posts.name}}</td>
+                <td>{{posts.email}}</td>
+                <td>
+                    <a href="#" [routerLink]="['/post/',posts.customerCode,'view']" class="btn btn-info">view</a>
+                    <a href="#" [routerLink]="['/post/',posts.customerCode,'edit']"  class="btn btn-warning">edit</a>
+                    <button type="button" (click)="deletepost(posts.customerCode)" class="btn btn-danger">delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
